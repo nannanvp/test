@@ -1,0 +1,300 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --hud-glass: rgba(12, 18, 31, 0.68);
+  --hud-edge: rgba(255, 255, 255, 0.14);
+  --hud-text: rgba(248, 250, 252, 0.94);
+  --hud-muted: rgba(203, 213, 225, 0.68);
+  --hud-accent: #f6b65d;
+  --hud-accent-cool: #8fd7cf;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  min-width: 320px;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 68% 12%, rgba(255, 190, 117, 0.18), transparent 34%),
+    linear-gradient(145deg, #101827 0%, #172033 48%, #080d18 100%);
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+  touch-action: none;
+}
+
+.hud {
+  position: fixed;
+  z-index: 10;
+  top: 20px;
+  left: 20px;
+  width: min(340px, calc(100vw - 40px));
+  color: var(--hud-text);
+  background: linear-gradient(145deg, rgba(20, 29, 46, 0.78), var(--hud-glass));
+  border: 1px solid var(--hud-edge);
+  border-radius: 18px;
+  box-shadow: 0 22px 70px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  overflow: hidden;
+  transition: transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 220ms ease;
+}
+
+.hud.is-collapsed .hud-body {
+  display: none;
+}
+
+.hud-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 14px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.hud-title {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.hud-badge {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  color: #17130f;
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+  font-size: 18px;
+  font-weight: 700;
+  background: linear-gradient(145deg, #ffd18a, #dc8b43);
+  border-radius: 11px;
+  box-shadow: 0 7px 18px rgba(235, 151, 66, 0.28);
+}
+
+.hud-title-text {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+
+.hud-title-text strong {
+  overflow: hidden;
+  font-size: 15px;
+  letter-spacing: 0.015em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hud-title-text small {
+  color: var(--hud-muted);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.hud-collapse {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  color: var(--hud-text);
+  font: inherit;
+  font-size: 19px;
+  line-height: 1;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+.hud-collapse:hover,
+.hud-button:hover,
+.hud-toggle:hover {
+  border-color: rgba(255, 255, 255, 0.28);
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.hud-body {
+  padding: 12px 14px 14px;
+}
+
+.hud-section + .hud-section {
+  margin-top: 14px;
+}
+
+.hud-section-label {
+  margin: 0 0 8px;
+  color: var(--hud-muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.hud-button-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.hud-button-grid-wide {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.hud-button,
+.hud-toggle {
+  min-height: 34px;
+  padding: 8px 9px;
+  color: var(--hud-text);
+  font: inherit;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 10px;
+  transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
+}
+
+.hud-button:active,
+.hud-toggle:active {
+  transform: translateY(1px);
+}
+
+.hud-button[aria-pressed="true"] {
+  color: #1b1712;
+  font-weight: 700;
+  background: linear-gradient(145deg, #ffd28c, #e7a24e);
+  border-color: rgba(255, 220, 166, 0.72);
+  box-shadow: 0 7px 18px rgba(219, 145, 62, 0.24);
+}
+
+.hud-time-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 12px 0 5px;
+}
+
+.hud-time-label {
+  color: var(--hud-muted);
+  font-size: 11px;
+}
+
+.hud-time-value {
+  color: var(--hud-accent);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-range {
+  width: 100%;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--hud-accent);
+  cursor: pointer;
+}
+
+.hud-toggle-row {
+  display: grid;
+  gap: 7px;
+}
+
+.hud-toggle {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.hud-toggle-lamp {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 auto;
+  background: rgba(148, 163, 184, 0.45);
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  transition: background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.hud-toggle-lamp.is-on {
+  background: var(--hud-accent-cool);
+  box-shadow: 0 0 12px rgba(143, 215, 207, 0.72);
+}
+
+.hud-telemetry {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 14px;
+  padding: 9px;
+  background: rgba(3, 7, 18, 0.34);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 12px;
+}
+
+.hud-stat {
+  color: var(--hud-muted);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.hud-stat-fps {
+  color: var(--hud-accent-cool);
+}
+
+.hud-hint {
+  margin: 10px 0 0;
+  color: rgba(148, 163, 184, 0.58);
+  font-size: 10px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid rgba(255, 210, 140, 0.9);
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .hud {
+    top: 12px;
+    left: 12px;
+    width: min(320px, calc(100vw - 24px));
+  }
+
+  .hud-button-grid,
+  .hud-button-grid-wide {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hud,
+  .hud-button,
+  .hud-toggle {
+    transition: none;
+  }
+}
